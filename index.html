@@ -78,14 +78,15 @@ h2{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,
 .cat{margin-bottom:28px}
 .cat h3{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 12px;color:var(--tq)}
 [dir=rtl] .cat h3{font-family:Tajawal,sans-serif;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.dish{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
-.dish .ic{flex:none;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--saf) 22%,var(--surf));display:grid;place-items:center}
-.dish .ic svg{width:26px;height:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.dish{background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.dish img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:color-mix(in srgb,var(--saf) 18%,var(--surf))}
+.db{padding:14px 16px 16px}
+.dt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .dish h4{margin:0;font-size:16.5px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tag{font-size:12px;font-weight:700;color:#fff;background:var(--pom);border-radius:6px;padding:1px 7px}
-.dish p{margin:3px 0 0;color:var(--mut);font-size:14.5px}
-.dish .pr{margin-inline-start:auto;color:var(--tq);font-weight:800;white-space:nowrap}
+.dish p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
+.dish .pr{color:var(--tq);font-weight:800;white-space:nowrap;font-size:17px}
 .empty{color:var(--mut);padding:20px 0}
 .note{color:var(--mut);font-size:14px}
 .visit{background:color-mix(in srgb,var(--tq) 8%,var(--bg))}
@@ -261,33 +262,58 @@ const PHONE_DISPLAY = "+966 53 180 0707";
 const WA = "77086239805";            /* WhatsApp for messages and bookings */
 const WA_DISPLAY = "+7 708 623 9805";
 const MENU_URL = "https://claude.ai/artifact/EmH3j8xVQCGs7XjWoUzDfb#menu"; /* switch to the GitHub Pages address once it is live */
-/* p: price in SAR, "" hides it. hit: shows a "Popular" tag */
+/* i: photo in img/, p: price in SAR, hit: "Popular" tag */
 const MENU = [
- {k:"kebab",en:"Kebabs",ar:"الكباب",items:[
-  {en:"Lamb shashlik",ar:"شيش لحم غنم",den:"Marinated lamb skewers over charcoal",dar:"أسياخ لحم غنم متبلة على الفحم",p:"",hit:1},
-  {en:"Beef shashlik",ar:"شيش لحم بقري",den:"Tender beef with onion and herbs",dar:"لحم بقري طري مع البصل والأعشاب",p:""},
-  {en:"Chicken shashlik",ar:"شيش دجاج",den:"Juicy marinated chicken skewers",dar:"أسياخ دجاج متبلة",p:""},
-  {en:"Lula kebab",ar:"كباب لولا",den:"Spiced minced meat on the skewer",dar:"لحم مفروم متبل على السيخ",p:""},
-  {en:"Lamb ribs",ar:"ريش غنم",den:"Charcoal-grilled lamb ribs",dar:"ريش غنم مشوية على الفحم",p:""},
-  {en:"Mixed grill",ar:"مشاوي مشكلة",den:"Assorted skewers to share",dar:"تشكيلة أسياخ للمشاركة",p:""}]},
- {k:"plov",en:"Plov",ar:"البلوف",items:[
-  {en:"Uzbek plov",ar:"بلوف أوزبكي",den:"Rice slow-cooked with lamb, yellow carrot and chickpeas",dar:"أرز مطهو ببطء مع لحم الغنم والجزر والحمص",p:"",hit:1},
-  {en:"Wedding plov",ar:"بلوف العرس",den:"Festive plov with raisins and quail egg",dar:"بلوف المناسبات بالزبيب وبيض السمان",p:""}]},
- {k:"samsa",en:"Samsa & bread",ar:"السمسة والخبز",items:[
-  {en:"Tandoor samsa",ar:"سمسة تنور",den:"Flaky pastry with meat and onion",dar:"معجنات هشة باللحم والبصل",p:"",hit:1},
-  {en:"Uzbek non",ar:"خبز أوزبكي",den:"Fresh round tandoor bread",dar:"خبز تنور دائري طازج",p:""}]},
- {k:"soup",en:"Soups",ar:"الشوربات",items:[
-  {en:"Shurpa",ar:"شوربا",den:"Rich lamb broth with vegetables",dar:"مرق لحم غنم مع الخضار",p:""},
-  {en:"Lagman",ar:"لغمان",den:"Hand-pulled noodles in beef and vegetable broth",dar:"نودلز يدوية بمرق اللحم والخضار",p:""}]},
- {k:"salad",en:"Salads & sides",ar:"السلطات والمقبلات",items:[
-  {en:"Achichuk",ar:"أتشيتشوك",den:"Tomato, onion and herbs",dar:"طماطم وبصل وأعشاب",p:""},
-  {en:"Cucumber salad",ar:"سلطة خيار",den:"Fresh cucumber with dill",dar:"خيار طازج مع الشبت",p:""},
-  {en:"Eggplant salad",ar:"سلطة باذنجان",den:"Fried eggplant with garlic",dar:"باذنجان مقلي بالثوم",p:""},
-  {en:"French fries",ar:"بطاطس مقلية",den:"",dar:"",p:""}]},
- {k:"drink",en:"Drinks",ar:"المشروبات",items:[
-  {en:"Green tea (kok choy)",ar:"شاي أخضر",den:"Traditional Uzbek green tea",dar:"شاي أخضر أوزبكي تقليدي",p:""},
-  {en:"Lemon tea",ar:"شاي بالليمون",den:"",dar:"",p:""},
-  {en:"Fruit iced tea",ar:"شاي مثلج بالفواكه",den:"",dar:"",p:""}]}
+ {k:"main",en:"Main dishes",ar:"الأطباق الرئيسية",items:[
+  {i:"plov",en:"Uzbek plov",ar:"بلوف أوزبكي",den:"Rice with meat, yellow carrots, onion and spices",dar:"أرز مع اللحم والجزر الأصفر والبصل والبهارات",p:35,hit:1},
+  {i:"kazan",en:"Kazan kebab",ar:"قازان كباب",den:"Slow-cooked lamb loin with crispy potatoes and spices",dar:"لحم غنم مطهو ببطء مع بطاطس مقرمشة وبهارات",p:60,hit:1},
+  {i:"manti",en:"Manti",ar:"مانتي",den:"Steamed meat dumplings in thin dough, served with sauce",dar:"زلابية لحم مطهوة على البخار بعجينة رقيقة مع صوص",p:25},
+  {i:"samsa",en:"Samsa",ar:"سمسة",den:"Baked pastry with seasoned beef and onion",dar:"معجنات مخبوزة باللحم البقري المتبل والبصل",p:7,hit:1},
+  {i:"csamsa",en:"Chicken samsa",ar:"سمسة دجاج",den:"Baked pastry with seasoned chicken, onion and spices",dar:"معجنات مخبوزة بالدجاج المتبل والبصل",p:7},
+  {i:"uzsoup",en:"Uzbek soup",ar:"شوربة أوزبكية",den:"Creamy red lentil soup with vegetables",dar:"شوربة عدس أحمر كريمية مع الخضار",p:30},
+  {i:"mercimek",en:"Mercimek",ar:"شوربة عدس",den:"Smooth red lentil soup with vegetables",dar:"شوربة عدس أحمر ناعمة مع الخضار",p:25},
+  {i:"okroshka",en:"Okroshka",ar:"أوكروشكا",den:"Chilled kefir soup with vegetables, herbs and beef",dar:"شوربة كفير باردة مع الخضار والأعشاب واللحم",p:25}]},
+ {k:"kebab",en:"Kebab",ar:"الكباب",items:[
+  {i:"kebb",en:"Beef kebab",ar:"كباب لحم",den:"Beef skewer with eastern spices, per skewer",dar:"سيخ لحم بقري بالبهارات الشرقية، للسيخ",p:11,hit:1},
+  {i:"kebc",en:"Chicken kebab",ar:"كباب دجاج",den:"Chicken skewer with rich spices, per skewer",dar:"سيخ دجاج بالبهارات، للسيخ",p:10},
+  {i:"kebg",en:"Ground meat kebab",ar:"كباب مفروم",den:"Minced meat skewer with traditional spices, per skewer",dar:"سيخ لحم مفروم بالبهارات التقليدية، للسيخ",p:10},
+  {i:"wings",en:"Chicken wings",ar:"أجنحة دجاج",den:"Smoked chicken wings with a crispy coating",dar:"أجنحة دجاج مدخنة بطبقة مقرمشة",p:25}]},
+ {k:"kofte",en:"Kofte",ar:"كفتة",items:[
+  {i:"kofteb",en:"Beef kofte",ar:"كفتة لحم",den:"Beef kofte with fries, corn rice, salad and sauce",dar:"كفتة لحم مع بطاطس وأرز بالذرة وسلطة وصوص",p:35},
+  {i:"koftec",en:"Chicken kofte",ar:"كفتة دجاج",den:"Chicken kofte with fries, corn rice, salad and sauce",dar:"كفتة دجاج مع بطاطس وأرز بالذرة وسلطة وصوص",p:35}]},
+ {k:"pizza",en:"Pizza",ar:"البيتزا",items:[
+  {i:"pcheese",en:"Cheese pizza",ar:"بيتزا جبن",den:"Melted cheese on a golden crust",dar:"جبن ذائب على عجينة ذهبية",p:30},
+  {i:"pmeat",en:"Meat pizza",ar:"بيتزا لحم",den:"Beef and melted cheese",dar:"لحم بقري وجبن ذائب",p:40},
+  {i:"pchicken",en:"Chicken pizza",ar:"بيتزا دجاج",den:"Grilled chicken and melted cheese",dar:"دجاج مشوي وجبن ذائب",p:40},
+  {i:"pveg",en:"Veggie pizza",ar:"بيتزا خضار",den:"Vegetables, sweet corn and melted cheese",dar:"خضار وذرة حلوة وجبن ذائب",p:40}]},
+ {k:"salad",en:"Salads",ar:"السلطات",items:[
+  {i:"achichuk",en:"Achichuk",ar:"أتشيتشوك",den:"Tomato, onion and basil",dar:"طماطم وبصل وريحان",p:15},
+  {i:"choban",en:"Choban",ar:"سلطة شوبان",den:"Tomato, cucumber, onion and pepper with pomegranate dressing",dar:"طماطم وخيار وبصل وفلفل مع صلصة الرمان",p:20},
+  {i:"spring",en:"Spring salad",ar:"سلطة الربيع",den:"Cucumber and herbs in sour milk",dar:"خيار وأعشاب مع اللبن الرائب",p:15},
+  {i:"olivier",en:"Olivier",ar:"سلطة أوليفييه",den:"Potato, carrot, peas, egg and chicken in creamy dressing",dar:"بطاطس وجزر وبازلاء وبيض ودجاج بصلصة كريمية",p:35},
+  {i:"caesar",en:"Caesar",ar:"سلطة سيزر",den:"Romaine, grilled chicken, parmesan and croutons",dar:"خس روماني ودجاج مشوي وبارميزان وخبز محمص",p:40},
+  {i:"pickles",en:"Pickles",ar:"مخلل",den:"Pickled cucumbers",dar:"خيار مخلل",p:10}]},
+ {k:"sides",en:"Sides & bread",ar:"الأطباق الجانبية والخبز",items:[
+  {i:"bread",en:"Bread",ar:"خبز",den:"Fresh warm bread",dar:"خبز طازج دافئ",p:5},
+  {i:"hummus",en:"Hummus with beef",ar:"حمص باللحم",den:"Chickpea hummus topped with seared beef",dar:"حمص مغطى بشرائح لحم محمرة",p:20},
+  {i:"rice",en:"Rice with corn",ar:"أرز بالذرة",den:"Steamed rice with sweet corn",dar:"أرز مطهو على البخار مع الذرة الحلوة",p:15},
+  {i:"fries",en:"French fries",ar:"بطاطس مقلية",den:"Crispy fries",dar:"بطاطس مقرمشة",p:10},
+  {i:"ikra",en:"Vegetable spread (ikra)",ar:"إكرا خضار",den:"Roasted eggplant and pepper spread, served chilled",dar:"باذنجان وفلفل مشوي يُقدّم بارداً",p:15},
+  {i:"adjika",en:"Adjika sauce",ar:"صوص أدجيكا",den:"Spicy chili, garlic and herb dip",dar:"صوص حار بالفلفل والثوم والأعشاب",p:10}]},
+ {k:"dessert",en:"Dessert",ar:"الحلويات",items:[
+  {i:"jam",en:"Jam selection",ar:"تشكيلة مربى",den:"Three kinds of jam to go with tea",dar:"ثلاثة أنواع من المربى مع الشاي",p:15}]},
+ {k:"drinks",en:"Drinks",ar:"المشروبات",items:[
+  {i:"icetea",en:"Iced tea",ar:"شاي مثلج",den:"Iced tea with fruit flavours",dar:"شاي مثلج بنكهة الفواكه",p:30},
+  {i:"ayran",en:"Ayran",ar:"عيران",den:"Chilled yogurt drink",dar:"مشروب لبن بارد",p:5},
+  {i:"water",en:"Water",ar:"ماء",den:"",dar:"",p:2},
+  {i:"kcola",en:"Kinza Cola",ar:"كينزا كولا",den:"",dar:"",p:6},
+  {i:"kcoladiet",en:"Kinza Cola Diet",ar:"كينزا كولا دايت",den:"",dar:"",p:6},
+  {i:"kcitrus",en:"Kinza Citrus",ar:"كينزا حمضيات",den:"",dar:"",p:6},
+  {i:"korange",en:"Kinza Orange",ar:"كينزا برتقال",den:"",dar:"",p:6},
+  {i:"klemon",en:"Kinza Lemon",ar:"كينزا ليمون",den:"",dar:"",p:6},
+  {i:"kpom",en:"Kinza Pomegranate",ar:"كينزا رمان",den:"",dar:"",p:6},
+  {i:"kblack",en:"Kinza Blackcurrant",ar:"كينزا كشمش أسود",den:"",dar:"",p:6},
+  {i:"kcocktail",en:"Kinza Cocktail",ar:"كينزا كوكتيل",den:"",dar:"",p:6}]}
 ];
 /* ====================================== */
 
@@ -301,7 +327,7 @@ drink:'<path d="M5 9h12v4a6 6 0 0 1-12 0Z" fill="#0e5e6f"/><path d="M17 10h2a2 2
 const T={en:{nav_menu:"Menu",nav_book:"Book a table",nav_visit:"Find us",nav_social:"Follow",
 lead:"The first Uzbek restaurant by the Haram. Charcoal kebabs, slow-cooked plov and tandoor samsa, a short walk from Al-Masjid an-Nabawi.",
 cta_menu:"See the menu",cta_book:"Book a table",menu_title:"Menu",menu_sub:"Fresh meat sourced daily in Saudi Arabia.",
-menu_note:"Prices are confirmed at the restaurant. Ask the staff about today's specials.",all:"All",search:"Search the menu",none:"Nothing found. Try another word.",hit:"Popular",
+menu_note:"Prices in Saudi riyals. Ask the staff about today's specials.",all:"All",search:"Search the menu",none:"Nothing found. Try another word.",hit:"Popular",
 book_title:"Book a table",book_sub:"Send your booking straight to the restaurant on WhatsApp. They will confirm it in the chat.",
 f_name:"Name",f_guests:"Guests",f_date:"Date",f_time:"Time",f_note:"Note (optional)",f_send:"Continue in WhatsApp",
 f_done:"WhatsApp is opening with your booking. Press send there; the restaurant confirms in the chat.",
@@ -316,7 +342,7 @@ bk:(n,g,d,t,x)=>`Hello! I'd like to book a table at Mahmood Kebab.\nName: ${n}\n
 ar:{nav_menu:"القائمة",nav_book:"احجز طاولة",nav_visit:"موقعنا",nav_social:"تابعونا",
 lead:"أول مطعم أوزبكي بجوار الحرم. كباب على الفحم، وبلوف مطهو ببطء، وسمسة من التنور، على بُعد خطوات من المسجد النبوي.",
 cta_menu:"عرض القائمة",cta_book:"احجز طاولة",menu_title:"القائمة",menu_sub:"لحوم طازجة يومياً من داخل المملكة.",
-menu_note:"تُؤكَّد الأسعار في المطعم. اسألوا عن أطباق اليوم.",all:"الكل",search:"ابحث في القائمة",none:"لا توجد نتائج. جرّب كلمة أخرى.",hit:"الأكثر طلباً",
+menu_note:"الأسعار بالريال السعودي. اسألوا عن أطباق اليوم.",all:"الكل",search:"ابحث في القائمة",none:"لا توجد نتائج. جرّب كلمة أخرى.",hit:"الأكثر طلباً",
 book_title:"احجز طاولة",book_sub:"أرسل حجزك مباشرة إلى المطعم عبر واتساب، وسيؤكده لك في المحادثة.",
 f_name:"الاسم",f_guests:"عدد الأشخاص",f_date:"التاريخ",f_time:"الوقت",f_note:"ملاحظة (اختياري)",f_send:"المتابعة في واتساب",
 f_done:"يُفتح واتساب برسالة الحجز. اضغط إرسال هناك، وسيؤكد المطعم الحجز في المحادثة.",
@@ -346,7 +372,7 @@ function renderMenu(){
     if(!items.length)return"";n+=items.length;
     return `<div class="cat"><h3>${esc(c[lang])}</h3><div class="grid">${items.map(d=>{
       const nm=lang==="ar"?d.ar:d.en,ds=lang==="ar"?d.dar:d.den;
-      return `<article class="dish"><div class="ic"><svg viewBox="0 0 24 24">${IC[c.k]}</svg></div><div><h4>${esc(nm)}${d.hit?`<span class="tag">${esc(L.hit)}</span>`:""}</h4>${ds?`<p>${esc(ds)}</p>`:""}</div>${d.p!==""?`<span class="pr">${esc(d.p)} ${lang==="ar"?"ر.س":"SAR"}</span>`:""}</article>`}).join("")}</div></div>`}).join("");
+      return `<article class="dish"><img src="img/${d.i}.jpg" alt="" loading="lazy" width="480" height="360"><div class="db"><div class="dt"><h4>${esc(nm)}${d.hit?`<span class="tag">${esc(L.hit)}</span>`:""}</h4><span class="pr">${esc(d.p)} ${lang==="ar"?"ر.س":"SAR"}</span></div>${ds?`<p>${esc(ds)}</p>`:""}</div></article>`}).join("")}</div></div>`}).join("");
   $("menuOut").innerHTML=n?html:`<p class="empty">${esc(L.none)}</p>`;
 }
 function status(){

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahmood Kebab · Madinah</title>
+<meta name="description" content="Mahmood Kebab — Uzbek special cuisine next to Al-Masjid an-Nabawi, As Safiyyah Museum & Park, Madinah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ef; --surface:#ffffff; --ink:#1f1a14; --muted:#6d6255; --line:#e7ddcd;
+  --accent:#1d5c63; --accent-ink:#ffffff; --gold:#b8862f; --wa:#1f9d55;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15120e; --surface:#1f1a14; --ink:#f3ece0; --muted:#b3a693; --line:#3a3127;
+    --accent:#4fa3ab; --accent-ink:#0d0b08; --gold:#d9a85a; --wa:#34c472;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Tajawal,system-ui,sans-serif}
+[dir="rtl"] body{font-family:Tajawal,Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+/* uzbek-style ornament band */
+.band{height:10px;background:
+  repeating-linear-gradient(45deg,var(--accent) 0 8px,transparent 8px 16px),
+  repeating-linear-gradient(-45deg,var(--gold) 0 8px,transparent 8px 16px);opacity:.85}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:22px;text-decoration:none;white-space:nowrap}
+.nav nav{display:flex;gap:18px;margin-inline-start:auto}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
+.nav nav a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+@media (max-width:640px){.nav nav{display:none}.lang{margin-inline-start:auto}}
+
+.hero{padding:72px 0 56px;text-align:center}
+.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:13px;font-weight:600}
+[dir="rtl"] .eyebrow{letter-spacing:0}
+.hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,9vw,84px);line-height:1;margin:14px 0 6px}
+.hero .ar-name{font-family:Tajawal,sans-serif;font-size:24px;color:var(--muted)}
+.hero p.lead{max-width:560px;margin:18px auto 28px;color:var(--muted);font-size:18px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.wa{background:var(--wa);color:#fff;border-color:var(--wa)}
+.btn svg{width:18px;height:18px}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-family:"Cormorant Garamond",serif;font-size:40px;margin:0 0 6px}
+[dir="rtl"] h2{font-family:Tajawal,sans-serif;font-weight:700;font-size:34px}
+.sub{color:var(--muted);margin:0 0 28px}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.dish{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.dish .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.dish h3{margin:0;font-size:17px;font-weight:600}
+.dish .price{color:var(--accent);font-weight:600;white-space:nowrap}
+.dish p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.note{margin-top:18px;color:var(--muted);font-size:14px}
+
+.info{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+@media (max-width:760px){.info{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card dl{margin:0;display:grid;gap:14px}
+.card dt{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+[dir="rtl"] .card dt{letter-spacing:0}
+.card dd{margin:2px 0 0;font-weight:500}
+.map{border:0;width:100%;height:100%;min-height:300px;border-radius:16px}
+
+.qr-wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+#qr{background:#fff;padding:14px;border-radius:14px;border:1px solid var(--line);line-height:0}
+#qr img,#qr canvas{width:200px;height:200px;image-rendering:pixelated}
+.qr-text{flex:1;min-width:240px}
+
+.social{display:flex;gap:12px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;font-weight:500}
+.social svg{width:20px;height:20px}
+
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+.fab{position:fixed;inset-inline-end:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:20}
+.fab svg{width:28px;height:28px;fill:#fff}
+@media print{header.top,.fab,.btns,.tabs{display:none}}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#">Mahmood Kebab</a>
+    <nav>
+      <a href="#menu" data-i18n="nav_menu">Menu</a>
+      <a href="#visit" data-i18n="nav_visit">Visit</a>
+      <a href="#qr-section" data-i18n="nav_qr">QR menu</a>
+      <a href="#social" data-i18n="nav_social">Follow</a>
+    </nav>
+    <button class="lang" id="langBtn" type="button">العربية</button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow" data-i18n="eyebrow">Uzbek special cuisine · Madinah</div>
+    <h1>Mahmood Kebab</h1>
+    <div class="ar-name">محمود كباب</div>
+    <p class="lead" data-i18n="lead">The first Uzbek restaurant by the Haram — fire-grilled kebabs, slow-cooked plov and fresh samsa, steps from Al-Masjid an-Nabawi.</p>
+    <div class="btns">
+      <a class="btn primary" href="#menu" data-i18n="cta_menu">See the menu</a>
+      <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3Z"/></svg>
+        <span data-i18n="cta_wa">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2 data-i18n="menu_title">Menu</h2>
+      <p class="sub" data-i18n="menu_sub">Fresh meat sourced daily in Saudi Arabia.</p>
+      <div class="tabs" id="tabs" role="toolbar"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <p class="note" data-i18n="menu_note">Prices in SAR, VAT included. Ask the staff about today's specials.</p>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <h2 data-i18n="visit_title">Visit us</h2>
+      <p class="sub" data-i18n="visit_sub">Near Gate 303 of Al-Masjid an-Nabawi, inside As Safiyyah Museum &amp; Park.</p>
+      <div class="info">
+        <div class="card">
+          <dl>
+            <div><dt data-i18n="addr_l">Address</dt><dd data-i18n="addr">As Safiyyah Museum &amp; Park, 4th floor, 2890 King Faisal Rd, Bani Khidrah, Madinah 42311, Saudi Arabia</dd></div>
+            <div><dt data-i18n="phone_l">Phone &amp; WhatsApp</dt><dd><a id="telLink" href="#" dir="ltr"></a></dd></div>
+            <div><dt data-i18n="hours_l">Hours</dt><dd data-i18n="hours">Daily, 12:00 – 00:00</dd></div>
+          </dl>
+          <div class="btns" style="justify-content:flex-start;margin-top:20px">
+            <a class="btn primary" href="https://maps.app.goo.gl/R3bE3x4gGFM37frd6" target="_blank" rel="noopener" data-i18n="directions">Get directions</a>
+          </div>
+        </div>
+        <iframe class="map" loading="lazy" title="Map"
+          src="https://www.google.com/maps?q=Mahmood+Kebab+Restaurant,+As+Safiyyah+Museum+%26+Park,+Madinah&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="qr-section">
+    <div class="wrap qr-wrap">
+      <div id="qr" aria-label="QR code to the menu"></div>
+      <div class="qr-text">
+        <h2 data-i18n="qr_title">Scan for the menu</h2>
+        <p class="sub" data-i18n="qr_sub">Point your phone camera at the code — the menu opens right away. Print it for the tables.</p>
+        <button class="btn" type="button" onclick="window.print()" data-i18n="qr_print">Print</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="social">
+    <div class="wrap">
+      <h2 data-i18n="social_title">Follow us</h2>
+      <p class="sub" data-i18n="social_sub">New dishes, photos and news.</p>
+      <div class="social">
+        <a href="https://www.instagram.com/mahmoodkebabksa/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Instagram · @mahmoodkebabksa</a>
+        <a href="https://www.facebook.com/mahmoodkebabksa/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8Z"/></svg>
+          Facebook</a>
+        <a class="wa-link" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>
+          WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Mahmood Kebab · محمود كباب · Madinah</div>
+</footer>
+
+<a class="fab wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3Z"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* ===== Edit restaurant data here ===== */
+const PHONE = "966531800707";           // international, digits only
+const PHONE_DISPLAY = "+966 53 180 0707";
+const SITE_URL = "https://shermahanomar-lab.github.io/mahmood-kebab/"; // used for the QR code
+
+/* price: number in SAR, or "" to hide */
+const MENU = [
+  {cat:{en:"Kebabs",ar:"الكباب"}, items:[
+    {en:"Lamb shashlik",ar:"شيش لحم غنم",den:"Marinated lamb skewers grilled over charcoal",dar:"أسياخ لحم غنم متبلة مشوية على الفحم",price:""},
+    {en:"Beef shashlik",ar:"شيش لحم بقري",den:"Tender beef skewers, onion and herbs",dar:"أسياخ لحم بقري طرية مع البصل والأعشاب",price:""},
+    {en:"Chicken shashlik",ar:"شيش دجاج",den:"Juicy chicken skewers",dar:"أسياخ دجاج طرية",price:""},
+    {en:"Lula kebab",ar:"كباب لولا",den:"Minced meat kebab with spices",dar:"كباب لحم مفروم بالبهارات",price:""},
+    {en:"Lamb ribs",ar:"ريش غنم",den:"Grilled lamb ribs",dar:"ريش غنم مشوية",price:""},
+    {en:"Mixed grill",ar:"مشاوي مشكلة",den:"Assorted kebabs for sharing",dar:"تشكيلة كباب للمشاركة",price:""}
+  ]},
+  {cat:{en:"Plov",ar:"البلوف"}, items:[
+    {en:"Uzbek plov",ar:"بلوف أوزبكي",den:"Rice slow-cooked with lamb, carrots and chickpeas",dar:"أرز مطهو ببطء مع لحم الغنم والجزر والحمص",price:""},
+    {en:"Wedding plov",ar:"بلوف العرس",den:"Festive plov with quail egg and kazy",dar:"بلوف المناسبات مع بيض السمان",price:""}
+  ]},
+  {cat:{en:"Samsa & bread",ar:"السمسة والخبز"}, items:[
+    {en:"Tandir samsa",ar:"سمسة تنور",den:"Flaky pastry with meat and onion, baked in tandoor",dar:"معجنات هشة باللحم والبصل مخبوزة في التنور",price:""},
+    {en:"Uzbek non",ar:"خبز أوزبكي",den:"Fresh tandoor bread",dar:"خبز تنور طازج",price:""}
+  ]},
+  {cat:{en:"Soups",ar:"الشوربات"}, items:[
+    {en:"Shurpa",ar:"شوربا",den:"Rich lamb broth with vegetables",dar:"مرق لحم غنم مع الخضار",price:""},
+    {en:"Lagman",ar:"لغمان",den:"Hand-pulled noodles in beef & vegetable broth",dar:"نودلز يدوية بمرق اللحم والخضار",price:""}
+  ]},
+  {cat:{en:"Salads & sides",ar:"السلطات والأطباق الجانبية"}, items:[
+    {en:"Achichuk",ar:"أتشيتشوك",den:"Tomato, onion and herbs",dar:"طماطم وبصل وأعشاب",price:""},
+    {en:"Cucumber salad",ar:"سلطة خيار",den:"Fresh cucumbers with herbs",dar:"خيار طازج مع الأعشاب",price:""},
+    {en:"Eggplant salad",ar:"سلطة باذنجان",den:"Fried eggplant with garlic",dar:"باذنجان مقلي بالثوم",price:""},
+    {en:"French fries",ar:"بطاطس مقلية",den:"",dar:"",price:""}
+  ]},
+  {cat:{en:"Drinks",ar:"المشروبات"}, items:[
+    {en:"Lemon tea",ar:"شاي بالليمون",den:"Hot tea with lemon",dar:"شاي ساخن بالليمون",price:""},
+    {en:"Fruit iced tea",ar:"شاي مثلج بالفواكه",den:"",dar:"",price:""},
+    {en:"Green tea (kok choy)",ar:"شاي أخضر",den:"Traditional Uzbek green tea",dar:"شاي أخضر أوزبكي تقليدي",price:""}
+  ]}
+];
+/* ===================================== */
+
+const T = {
+  en:{nav_menu:"Menu",nav_visit:"Visit",nav_qr:"QR menu",nav_social:"Follow",eyebrow:"Uzbek special cuisine · Madinah",
+    lead:"The first Uzbek restaurant by the Haram — fire-grilled kebabs, slow-cooked plov and fresh samsa, steps from Al-Masjid an-Nabawi.",
+    cta_menu:"See the menu",cta_wa:"WhatsApp",menu_title:"Menu",menu_sub:"Fresh meat sourced daily in Saudi Arabia.",
+    menu_note:"Prices in SAR, VAT included. Ask the staff about today's specials.",all:"All",
+    visit_title:"Visit us",visit_sub:"Near Gate 303 of Al-Masjid an-Nabawi, inside As Safiyyah Museum & Park.",
+    addr_l:"Address",addr:"As Safiyyah Museum & Park, 4th floor, 2890 King Faisal Rd, Bani Khidrah, Madinah 42311, Saudi Arabia",
+    phone_l:"Phone & WhatsApp",hours_l:"Hours",hours:"Daily, 12:00 – 00:00",directions:"Get directions",
+    qr_title:"Scan for the menu",qr_sub:"Point your phone camera at the code — the menu opens right away. Print it for the tables.",qr_print:"Print",
+    social_title:"Follow us",social_sub:"New dishes, photos and news.",wa_msg:"Hello! I'd like to book a table at Mahmood Kebab."},
+  ar:{nav_menu:"القائمة",nav_visit:"الموقع",nav_qr:"رمز QR",nav_social:"تابعونا",eyebrow:"مطبخ أوزبكي مميز · المدينة المنورة",
+    lead:"أول مطعم أوزبكي بجوار الحرم — كباب مشوي على الفحم، وبلوف مطهو ببطء، وسمسة طازجة، على بُعد خطوات من المسجد النبوي.",
+    cta_menu:"عرض القائمة",cta_wa:"واتساب",menu_title:"القائمة",menu_sub:"لحوم طازجة يومياً من داخل المملكة.",
+    menu_note:"الأسعار بالريال السعودي شاملة الضريبة. اسألوا عن أطباق اليوم.",all:"الكل",
+    visit_title:"زورونا",visit_sub:"بالقرب من البوابة 303 للمسجد النبوي، داخل متحف وحديقة الصافية.",
+    addr_l:"العنوان",addr:"متحف وحديقة الصافية، الدور الرابع، 2890 طريق الملك فيصل، بني خدرة، المدينة المنورة 42311",
+    phone_l:"الهاتف وواتساب",hours_l:"ساعات العمل",hours:"يومياً، 12:00 ظهراً – 12:00 منتصف الليل",directions:"الاتجاهات",
+    qr_title:"امسح لعرض القائمة",qr_sub:"وجّه كاميرا هاتفك نحو الرمز وستفتح القائمة فوراً. يمكن طباعته للطاولات.",qr_print:"طباعة",
+    social_title:"تابعونا",social_sub:"أطباق جديدة وصور وأخبار.",wa_msg:"السلام عليكم، أود حجز طاولة في مطعم محمود كباب."}
+};
+
+let lang = "en", active = -1;
+try{ const s = localStorage.getItem("mk_lang"); if(s) lang = s; else if((navigator.language||"").startsWith("ar")) lang="ar"; }catch(e){}
+
+function renderMenu(){
+  const tabs = document.getElementById("tabs"), grid = document.getElementById("menuGrid");
+  tabs.innerHTML = ""; grid.innerHTML = "";
+  const mk = (label,i)=>{const b=document.createElement("button");b.type="button";b.textContent=label;
+    b.setAttribute("aria-pressed",String(active===i));b.onclick=()=>{active=i;renderMenu()};tabs.appendChild(b)};
+  mk(T[lang].all,-1); MENU.forEach((c,i)=>mk(c.cat[lang],i));
+  MENU.forEach((c,i)=>{ if(active!==-1 && active!==i) return;
+    c.items.forEach(d=>{
+      const el=document.createElement("article"); el.className="dish";
+      const name=lang==="ar"?d.ar:d.en, desc=lang==="ar"?d.dar:d.den;
+      el.innerHTML=`<div class="row"><h3></h3>${d.price!==""?`<span class="price">${d.price} ${lang==="ar"?"ر.س":"SAR"}</span>`:""}</div>${desc?"<p></p>":""}`;
+      el.querySelector("h3").textContent=name; if(desc) el.querySelector("p").textContent=desc;
+      grid.appendChild(el);
+    });
+  });
+}
+
+function applyLang(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n; if(T[lang][k]) el.textContent=T[lang][k]});
+  document.getElementById("langBtn").textContent = lang==="ar"?"English":"العربية";
+  const wa = "https://wa.me/"+PHONE+"?text="+encodeURIComponent(T[lang].wa_msg);
+  document.getElementById("waBtn").href = wa;
+  document.querySelectorAll(".wa-link").forEach(a=>a.href=wa);
+  renderMenu();
+}
+document.getElementById("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("mk_lang",lang)}catch(e){};applyLang()};
+const tel=document.getElementById("telLink"); tel.href="tel:+"+PHONE; tel.textContent=PHONE_DISPLAY;
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+function drawQR(){
+  const box=document.getElementById("qr");
+  const target = SITE_URL + "#menu";
+  if(typeof qrcode==="function"){
+    const q=qrcode(0,"M"); q.addData(target); q.make(); box.innerHTML=q.createImgTag(8,0);
+  } else { box.innerHTML='<img src="menu-qr.png" alt="QR">'; }
+}
+applyLang(); drawQR();
+</script>
+</body>
+</html>

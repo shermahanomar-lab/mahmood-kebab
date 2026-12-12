@@ -219,7 +219,8 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           </ol>
           <dl>
             <div><dt data-i="addr_l">Address</dt><dd data-i="addr">2890 King Faisal Rd, Bani Khidrah, Madinah 42311, Saudi Arabia</dd></div>
-            <div><dt data-i="phone_l">Phone and WhatsApp</dt><dd><a id="tel" href="#" dir="ltr"></a></dd></div>
+            <div><dt data-i="phone_l">Phone</dt><dd><a id="tel" href="#" dir="ltr"></a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a id="waNum" href="#" target="_blank" rel="noopener" dir="ltr"></a></dd></div>
             <div><dt data-i="hours_l">Hours</dt><dd data-i="hours">Every day, 12:00 to midnight</dd></div>
           </dl>
           <div class="btns"><a class="btn sa" href="https://maps.app.goo.gl/R3bE3x4gGFM37frd6" target="_blank" rel="noopener" data-i="directions">Open in Google Maps</a></div>
@@ -257,6 +258,8 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* ===== Restaurant data: edit here ===== */
 const PHONE = "966531800707";
 const PHONE_DISPLAY = "+966 53 180 0707";
+const WA = "77086239805";            /* WhatsApp for messages and bookings */
+const WA_DISPLAY = "+7 708 623 9805";
 const MENU_URL = "https://claude.ai/artifact/EmH3j8xVQCGs7XjWoUzDfb#menu"; /* switch to the GitHub Pages address once it is live */
 /* p: price in SAR, "" hides it. hit: shows a "Popular" tag */
 const MENU = [
@@ -304,7 +307,7 @@ f_name:"Name",f_guests:"Guests",f_date:"Date",f_time:"Time",f_note:"Note (option
 f_done:"WhatsApp is opening with your booking. Press send there; the restaurant confirms in the chat.",
 visit_title:"Find us",visit_sub:"Inside As Safiyyah Museum & Park, opposite the ZamZam Pullman hotel.",
 r1:"Al-Masjid an-Nabawi, Gate 303",r1s:"Exit towards King Faisal Road",r2:"As Safiyyah Museum & Park",r2s:"About 200 m from the mosque",r3:"Mahmood Kebab, 4th floor",r3s:"Main hall and a climate-controlled terrace",
-addr_l:"Address",addr:"2890 King Faisal Rd, Bani Khidrah, Madinah 42311, Saudi Arabia",phone_l:"Phone and WhatsApp",hours_l:"Hours",hours:"Every day, 12:00 to midnight",directions:"Open in Google Maps",
+addr_l:"Address",addr:"2890 King Faisal Rd, Bani Khidrah, Madinah 42311, Saudi Arabia",phone_l:"Phone",hours_l:"Hours",hours:"Every day, 12:00 to midnight",directions:"Open in Google Maps",
 qr_title:"Menu by QR",qr_sub:"Point your phone camera at the code and the menu opens. Put it on every table.",
 social_title:"Follow us",social_sub:"New dishes, photos and news.",foot:"Uzbek special cuisine · Madinah",
 open:"Open now · until midnight",closed:"Closed · opens at 12:00",
@@ -319,7 +322,7 @@ f_name:"الاسم",f_guests:"عدد الأشخاص",f_date:"التاريخ",f_t
 f_done:"يُفتح واتساب برسالة الحجز. اضغط إرسال هناك، وسيؤكد المطعم الحجز في المحادثة.",
 visit_title:"موقعنا",visit_sub:"داخل متحف وحديقة الصافية، مقابل فندق زمزم بولمان.",
 r1:"المسجد النبوي، البوابة 303",r1s:"اخرج باتجاه طريق الملك فيصل",r2:"متحف وحديقة الصافية",r2s:"حوالي 200 م من المسجد",r3:"محمود كباب، الدور الرابع",r3s:"صالة رئيسية وتراس مكيّف",
-addr_l:"العنوان",addr:"2890 طريق الملك فيصل، بني خدرة، المدينة المنورة 42311",phone_l:"الهاتف وواتساب",hours_l:"ساعات العمل",hours:"يومياً من 12:00 ظهراً حتى منتصف الليل",directions:"افتح في خرائط Google",
+addr_l:"العنوان",addr:"2890 طريق الملك فيصل، بني خدرة، المدينة المنورة 42311",phone_l:"الهاتف",hours_l:"ساعات العمل",hours:"يومياً من 12:00 ظهراً حتى منتصف الليل",directions:"افتح في خرائط Google",
 qr_title:"القائمة عبر QR",qr_sub:"وجّه كاميرا هاتفك نحو الرمز وستفتح القائمة. ضعه على كل طاولة.",
 social_title:"تابعونا",social_sub:"أطباق جديدة وصور وأخبار.",foot:"مطبخ أوزبكي مميز · المدينة المنورة",
 open:"مفتوح الآن · حتى منتصف الليل",closed:"مغلق · يفتح 12:00 ظهراً",
@@ -357,20 +360,21 @@ function apply(){
   document.querySelectorAll("[data-i]").forEach(el=>{const v=L[el.dataset.i];if(typeof v==="string")el.textContent=v});
   $("langBtn").textContent=lang==="ar"?"English":"العربية";
   $("q").placeholder=L.search;$("q").setAttribute("aria-label",L.search);
-  const wa="https://wa.me/"+PHONE+"?text="+encodeURIComponent(L.wa);
+  const wa="https://wa.me/"+WA+"?text="+encodeURIComponent(L.wa);
   document.querySelectorAll(".wa-link").forEach(a=>a.href=wa);
   renderTabs();renderMenu();status();
 }
 $("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("mk_lang",lang)}catch(e){}apply()};
 $("q").oninput=e=>{query=e.target.value;renderMenu()};
 $("tel").href="tel:+"+PHONE;$("tel").textContent=PHONE_DISPLAY;
+$("waNum").href="https://wa.me/"+WA;$("waNum").textContent=WA_DISPLAY;
 $("yr").textContent=new Date().getFullYear();
 $("fGuests").innerHTML=Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join("")+"<option>12+</option>";
 $("fGuests").value="2";
 const d=new Date();$("fDate").value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;$("fDate").min=$("fDate").value;
 $("bookForm").addEventListener("submit",e=>{
   e.preventDefault();const L=T[lang];
-  const url="https://wa.me/"+PHONE+"?text="+encodeURIComponent(L.bk($("fName").value.trim(),$("fGuests").value,$("fDate").value,$("fTime").value,$("fNote").value.trim()));
+  const url="https://wa.me/"+WA+"?text="+encodeURIComponent(L.bk($("fName").value.trim(),$("fGuests").value,$("fDate").value,$("fTime").value,$("fNote").value.trim()));
   const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
   $("bookMsg").textContent=L.f_done;$("bookMsg").hidden=false;
 });
